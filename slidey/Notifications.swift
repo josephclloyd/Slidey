@@ -124,4 +124,6 @@ extension NSNotification.Name {
     static let batchApplyFavourites = NSNotification.Name("BatchApplyFavourites")
 
     static let editMetadata = NSNotification.Name("EditMetadata")
+
+    static let toggleBlackScreen = NSNotification.Name("ToggleBlackScreen")
 }
