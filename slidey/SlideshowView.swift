@@ -1500,6 +1500,9 @@ struct SlideshowView: View {
             panel.canChooseFiles = true
             panel.canChooseDirectories = true
             panel.allowsMultipleSelection = false
+            // Restrict visible files to supported image types. Directories are
+            // always selectable via canChooseDirectories regardless of this list.
+            panel.allowedContentTypes = [.jpeg, .png, .heic, .gif, .bmp, .tiff, .webP]
 
             if let window = self.myWindow ?? NSApplication.shared.keyWindow {
                 panel.beginSheetModal(for: window) { response in
@@ -1509,6 +1512,9 @@ struct SlideshowView: View {
                         if isDir.boolValue {
                             self.openDirectory(url: url)
                         } else {
+                            let supported = ["jpg", "jpeg", "png", "heic", "gif",
+                                            "bmp", "tiff", "tif", "webp"]
+                            guard supported.contains(url.pathExtension.lowercased()) else { return }
                             self.openDirectory(url: url.deletingLastPathComponent(), jumpTo: url)
                         }
                     }

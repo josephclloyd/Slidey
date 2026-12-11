@@ -6,6 +6,9 @@ import AppKit
 final class BlackScreenManager: NSObject {
     private var blackWindows: [NSWindow] = []
     private var screenChangeObserver: Any?
+    // Tracks user intent independently of blackWindows so a transient
+    // monitor disconnect + reconnect restores coverage automatically.
+    private var userWantsActive = false
 
     override init() {
         super.init()
@@ -24,12 +27,14 @@ final class BlackScreenManager: NSObject {
         }
     }
 
-    var isActive: Bool { !blackWindows.isEmpty }
+    var isActive: Bool { userWantsActive }
 
     func toggle() {
-        if isActive {
+        if userWantsActive {
+            userWantsActive = false
             hide()
         } else {
+            userWantsActive = true
             show()
         }
     }
@@ -42,20 +47,25 @@ final class BlackScreenManager: NSObject {
     // MARK: - Private
 
     private func screensToBlank() -> [NSScreen] {
+        guard let main = NSScreen.main else { return [] }
         let target = UserDefaults.standard.string(forKey: "blackScreenTarget") ?? "external"
         switch target {
         case "main":
-            return NSScreen.screens.filter { $0 == NSScreen.main }
+            return [main]
         case "all":
             return NSScreen.screens
         default: // "external"
-            return NSScreen.screens.filter { $0 != NSScreen.main }
+            return NSScreen.screens.filter { $0 != main }
         }
     }
 
     private func show() {
         let screens = screensToBlank()
-        guard !screens.isEmpty else { return }
+        guard !screens.isEmpty else {
+            NSSound.beep()
+            return
+        }
+        hide() // clear any stale windows before creating fresh ones
         for screen in screens {
             let window = makeBlackWindow(for: screen)
             window.orderFrontRegardless()
@@ -77,7 +87,9 @@ final class BlackScreenManager: NSObject {
         window.collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .ignoresCycle]
         window.isOpaque = true
         window.hasShadow = false
-        window.ignoresMouseEvents = false
+        // Pass mouse events through so the user can still interact with the
+        // app when covering the main display ("main" or "all" modes).
+        window.ignoresMouseEvents = true
         window.acceptsMouseMovedEvents = false
 
         // Explicit black fill view ensures backgroundColor renders.
@@ -90,7 +102,9 @@ final class BlackScreenManager: NSObject {
     }
 
     private func handleScreenChange() {
-        guard isActive else { return }
+        guard userWantsActive else { return }
+        // Re-cover screens: hide current windows, then re-show for the
+        // updated screen layout (handles both disconnect and reconnect).
         hide()
         show()
     }
