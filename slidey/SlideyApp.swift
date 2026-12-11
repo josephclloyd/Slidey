@@ -209,7 +209,9 @@ struct MusicMenuCommands: Commands {
 /// screen (cold-launch) are buffered until the first SlideshowView appears.
 class AppDelegate: NSObject, NSApplicationDelegate {
     let pendingOpens = PendingOpens()
+    let blackScreenManager = BlackScreenManager()
     private var frameObserver: Any?
+    private var blackScreenObserver: Any?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         frameObserver = NotificationCenter.default.addObserver(
@@ -225,6 +227,13 @@ class AppDelegate: NSObject, NSApplicationDelegate {
                 NotificationCenter.default.removeObserver(obs)
                 self.frameObserver = nil
             }
+        }
+        blackScreenObserver = NotificationCenter.default.addObserver(
+            forName: .toggleBlackScreen,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            self?.blackScreenManager.toggle()
         }
     }
 
@@ -263,6 +272,7 @@ struct SettingsView: View {
     @AppStorage("musicPlaylistName") private var musicPlaylistName: String = ""
     @AppStorage("transitionsEnabled") private var transitionsEnabled: Bool = false
     @AppStorage("transitionDuration") private var transitionDuration: Double = 0.3
+    @AppStorage("blackScreenTarget") private var blackScreenTarget: String = "external"
 
     private var musicSelectionText: String {
         let mode = musicMode != "off" ? musicMode : lastMusicMode
@@ -302,6 +312,16 @@ struct SettingsView: View {
                     Stepper(value: $transitionDuration, in: 0.1...2.0, step: 0.1) {
                         Text("Duration: \(String(format: "%.1f", transitionDuration))s")
                     }
+                }
+            }
+            Section(
+                header: Text("Black Screen"),
+                footer: Text("Toggle black screen with \u{2303}\u{2318}B or Window \u{203A} Toggle Black Screen.")
+            ) {
+                Picker("Blank displays", selection: $blackScreenTarget) {
+                    Text("Other displays").tag("external")
+                    Text("Main display").tag("main")
+                    Text("All displays").tag("all")
                 }
             }
             Section(
@@ -464,6 +484,11 @@ struct WindowMenuCommands: Commands {
         CommandGroup(after: .windowArrangement) {
             Divider()
             Toggle("Float Above Other Windows", isOn: $floatAboveOtherWindows)
+            Divider()
+            Button("Toggle Black Screen") {
+                NotificationCenter.default.post(name: .toggleBlackScreen, object: nil)
+            }
+            .keyboardShortcut("b", modifiers: [.control, .command])
         }
     }
 }

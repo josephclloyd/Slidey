@@ -70,6 +70,7 @@
 		NH100002000000000000001 /* SlideshowView+NotificationHandlers.swift in Sources */ = {isa = PBXBuildFile; fileRef = NH100001000000000000001 /* SlideshowView+NotificationHandlers.swift */; };
 		UN100002000000000000001 /* SlideshowView+Undo.swift in Sources */ = {isa = PBXBuildFile; fileRef = UN100001000000000000001 /* SlideshowView+Undo.swift */; };
 		TG100002000000000000001 /* ToolsGuideView.swift in Sources */ = {isa = PBXBuildFile; fileRef = TG100001000000000000001 /* ToolsGuideView.swift */; };
+		BS100002000000000000001 /* BlackScreenManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = BS100001000000000000001 /* BlackScreenManager.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -148,6 +149,7 @@
 		OR100001000000000000001 /* SlideshowView+ObjectRemoval.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SlideshowView+ObjectRemoval.swift"; sourceTree = "<group>"; };
 		NH100001000000000000001 /* SlideshowView+NotificationHandlers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SlideshowView+NotificationHandlers.swift"; sourceTree = "<group>"; };
 		UN100001000000000000001 /* SlideshowView+Undo.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "SlideshowView+Undo.swift"; sourceTree = "<group>"; };
+		BS100001000000000000001 /* BlackScreenManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BlackScreenManager.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -235,6 +237,7 @@
 				TG100001000000000000001 /* ToolsGuideView.swift */,
 				AD79BACFAC7B4A62AA9685F9 /* CurveGraphView.swift */,
 				HV100001000000000000001 /* HistogramView.swift */,
+				BS100001000000000000001 /* BlackScreenManager.swift */,
 				A1000010000000000000002 /* Assets.xcassets */,
 			);
 			path = slidey;
@@ -435,6 +438,7 @@
 				TG100002000000000000001 /* ToolsGuideView.swift in Sources */,
 				8E44BF55190E4D15961F66CF /* CurveGraphView.swift in Sources */,
 				HV100002000000000000001 /* HistogramView.swift in Sources */,
+				BS100002000000000000001 /* BlackScreenManager.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

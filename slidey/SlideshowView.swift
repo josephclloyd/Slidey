@@ -1500,9 +1500,6 @@ struct SlideshowView: View {
             panel.canChooseFiles = true
             panel.canChooseDirectories = true
             panel.allowsMultipleSelection = false
-            panel.allowedContentTypes = [
-                .jpeg, .png, .heic, .gif, .bmp, .tiff, .webP
-            ]
 
             if let window = self.myWindow ?? NSApplication.shared.keyWindow {
                 panel.beginSheetModal(for: window) { response in
