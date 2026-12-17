@@ -1500,9 +1500,9 @@ struct SlideshowView: View {
             panel.canChooseFiles = true
             panel.canChooseDirectories = true
             panel.allowsMultipleSelection = false
-            // Restrict visible files to supported image types. Directories are
-            // always selectable via canChooseDirectories regardless of this list.
-            panel.allowedContentTypes = [.jpeg, .png, .heic, .gif, .bmp, .tiff, .webP]
+            // allowedContentTypes is intentionally omitted: on macOS 15 it disables
+            // the Open button when navigating inside a folder (canChooseDirectories
+            // regression). The extension guard below handles unsupported file picks.
 
             if let window = self.myWindow ?? NSApplication.shared.keyWindow {
                 panel.beginSheetModal(for: window) { response in
